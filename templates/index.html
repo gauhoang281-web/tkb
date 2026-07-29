@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKB - Family Daily Timeline</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="auth-screen" class="screen">
+  <div class="card">
+    <h1>TKB</h1>
+    <p class="subtitle">Family Daily Timeline &amp; Alarm</p>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="login">Log in</button>
+      <button type="button" class="tab" data-tab="signup">Sign up</button>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label>Username
+        <input type="text" name="username" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <p class="error" id="login-error"></p>
+      <button type="submit">Log in</button>
+    </form>
+
+    <form id="signup-form" class="auth-form hidden">
+      <label>Username
+        <input type="text" name="username" autocomplete="username" required minlength="3" maxlength="30">
+      </label>
+      <label>Password
+        <input type="password" name="password" autocomplete="new-password" required minlength="4">
+      </label>
+      <label>Timezone
+        <select name="timezone" id="signup-timezone"></select>
+      </label>
+      <p class="error" id="signup-error"></p>
+      <button type="submit">Create account</button>
+    </form>
+  </div>
+</div>
+
+<div id="app-screen" class="screen hidden">
+  <header class="app-header">
+    <div>
+      <h1>TKB</h1>
+      <p class="subtitle" id="welcome-text"></p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="enable-alarms-btn" class="btn-accent">Enable Alarms</button>
+      <button type="button" id="settings-btn" title="Settings">&#9881;</button>
+      <button type="button" id="logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <div id="alarm-banner" class="alarm-banner hidden">
+    <span id="alarm-banner-text"></span>
+    <div>
+      <button type="button" id="alarm-snooze-btn">Snooze 5m</button>
+      <button type="button" id="alarm-dismiss-btn">Dismiss</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="timeline-toolbar">
+      <h2>Today's Timeline</h2>
+      <button type="button" id="add-event-btn" class="btn-accent">+ Add event</button>
+    </div>
+    <p id="current-time-display" class="current-time"></p>
+    <ul id="event-list" class="event-list"></ul>
+    <p id="empty-state" class="empty-state hidden">No events yet. Add your first one above.</p>
+  </main>
+</div>
+
+<div id="event-modal" class="modal hidden">
+  <div class="modal-content">
+    <h2 id="event-modal-title">Add event</h2>
+    <form id="event-form">
+      <input type="hidden" name="id">
+      <label>Time
+        <input type="time" name="time" required>
+      </label>
+      <label>Label
+        <input type="text" name="label" placeholder="e.g. Wake up" required maxlength="80">
+      </label>
+      <fieldset class="day-toggles">
+        <legend>Repeat on</legend>
+        <label><input type="checkbox" name="days" value="1" checked><span>Mon</span></label>
+        <label><input type="checkbox" name="days" value="2" checked><span>Tue</span></label>
+        <label><input type="checkbox" name="days" value="3" checked><span>Wed</span></label>
+        <label><input type="checkbox" name="days" value="4" checked><span>Thu</span></label>
+        <label><input type="checkbox" name="days" value="5" checked><span>Fri</span></label>
+        <label><input type="checkbox" name="days" value="6" checked><span>Sat</span></label>
+        <label><input type="checkbox" name="days" value="0" checked><span>Sun</span></label>
+      </fieldset>
+      <label class="inline-check"><input type="checkbox" name="enabled" checked> Enabled</label>
+      <p class="error" id="event-error"></p>
+      <div class="modal-actions">
+        <button type="button" id="delete-event-btn" class="btn-danger hidden">Delete</button>
+        <button type="button" id="cancel-event-btn">Cancel</button>
+        <button type="submit" class="btn-accent">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="settings-modal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Settings</h2>
+    <form id="settings-form">
+      <label>Timezone
+        <select name="timezone" id="settings-timezone"></select>
+      </label>
+      <p class="error" id="settings-error"></p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-settings-btn">Cancel</button>
+        <button type="submit" class="btn-accent">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
